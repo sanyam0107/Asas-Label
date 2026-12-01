@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASAS Label – Customer & Production Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6EFE2;--sf:#FFFDFA;--s2:#EEE3D2;--ac:#E2692F;--tx:#49372A;--t2:#827568;--ok:#6B7F3A;--wn:#C98A1B;--er:#A8432F;--ln:#E4D8C3}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside.nav{background:var(--sf);border-right:1px solid var(--ln);padding:20px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 22px;font-weight:700;letter-spacing:.02em}
+.logo i{width:30px;height:30px;border:1.5px dashed var(--ac);border-radius:4px;display:grid;place-items:center;font-style:normal;color:var(--ac);font-size:11px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:6px;color:var(--t2);cursor:pointer;font-weight:500;margin-bottom:2px}
+.nav a:hover{background:var(--bg)}.nav a.on{background:var(--s2);color:var(--tx)}.nav a.on svg{color:var(--ac)}
+.nav .badge{margin-left:auto;background:var(--ac);color:#fff;border-radius:9px;font-size:11px;padding:0 6px}
+svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.me{margin-top:auto;border-top:1px solid var(--ln);padding-top:14px;display:flex;gap:10px;align-items:center}
+.av{width:32px;height:32px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-weight:600;font-size:12px;flex:none}
+.me small{display:block;color:var(--t2);font-size:12px}.me button{margin-left:auto;background:none;border:0;color:var(--t2);cursor:pointer}
+main{padding:24px 32px 40px;min-width:0}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.top h1{margin:0;font-size:22px;letter-spacing:-.01em}.top p{margin:2px 0 0;color:var(--t2)}
+.top .sp{flex:1}.srch{display:flex;align-items:center;gap:8px;background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:7px 10px;width:240px;color:var(--t2)}
+.srch input{border:0;outline:0;background:none;width:100%}
+.bell{position:relative;background:var(--sf);border:1px solid var(--ln);border-radius:6px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer}
+.bell b{position:absolute;top:-5px;right:-5px;background:var(--ac);color:#fff;font-size:10px;border-radius:8px;padding:0 5px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:6px}
+.stat{padding:14px 16px}.stat span{color:var(--t2);font-size:12px;font-weight:500}.stat b{display:block;font-size:24px;margin-top:2px}
+.stat.w b{color:var(--er)}
+.grid2{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;margin-bottom:18px}
+.card h3{margin:0;padding:14px 16px;font-size:14px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;align-items:center}
+.card h3 a{font-weight:500;color:var(--ac);font-size:12px;cursor:pointer}
+table{width:100%;border-collapse:collapse}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--t2);text-align:left;padding:9px 14px;font-weight:600;white-space:nowrap}
+th.s{cursor:pointer}th.s:hover{color:var(--tx)}td{padding:10px 14px;border-top:1px solid var(--ln)}
+tr.r{cursor:pointer}tr.r:hover td{background:#FBF6EC}.mut{color:var(--t2)}td.mut{white-space:nowrap}.mono{font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:500;white-space:nowrap;background:var(--s2)}
+.p-ok{background:#E6EBD3;color:#4F5F26}.p-wn{background:#F6E6C4;color:#8A5D0A}.p-er{background:#F2D9D1;color:#8A3220}.p-ac{background:#FADFCF;color:#B0481A}
+.tw{overflow-x:auto}
+.pa{padding:4px 16px}.pa div{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--ln)}.pa div:last-child{border:0}
+.pa small{color:var(--t2);display:block}.dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}
+.tl{padding:6px 16px 12px}.tl div{display:flex;gap:14px;padding:7px 0}.tl time{color:var(--t2);width:90px;flex:none;font-size:12px;padding-top:1px}
+.bar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.bar select,.bar input{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:7px 10px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}.btn.g{background:var(--sf);color:var(--tx);border:1px solid var(--ln)}
+.chat{display:grid;grid-template-columns:290px 1fr 270px;height:calc(100vh - 150px);min-height:480px;overflow:hidden}
+.chat>div{min-height:0;display:flex;flex-direction:column}.chat>div+div{border-left:1px solid var(--ln)}
+.cl{overflow:auto}.ci{padding:12px 14px;border-bottom:1px solid var(--ln);cursor:pointer}.ci:hover{background:#FBF6EC}.ci.on{background:var(--s2)}
+.ci .t{display:flex;justify-content:space-between;font-weight:600}.ci .t span{font-weight:400;color:var(--t2);font-size:12px}
+.ci p{margin:2px 0 5px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.un{background:var(--ac);color:#fff;border-radius:9px;font-size:11px;padding:0 6px;margin-left:6px}
+.ch{padding:12px 16px;border-bottom:1px solid var(--ln)}.ch small{color:var(--t2);display:block}
+.msgs{flex:1;overflow:auto;padding:16px;background:#F3EBDC;display:flex;flex-direction:column;gap:8px}
+.m{max-width:68%;padding:8px 11px;border-radius:8px;background:var(--sf);align-self:flex-start;border:1px solid var(--ln)}
+.m.o{align-self:flex-end;background:#FADFCF;border-color:#F2C9AE}.m time{display:block;font-size:11px;color:var(--t2);text-align:right;margin-top:2px}
+.note{background:#F6E6C4;color:#8A5D0A;padding:6px 14px;font-size:12px}
+.ci2{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ln)}.ci2 input{flex:1;border:1px solid var(--ln);border-radius:6px;padding:8px 10px;background:var(--sf)}
+.side{padding:16px;overflow:auto}.side dt{color:var(--t2);font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-top:12px}.side dd{margin:2px 0 0}
+.ov{position:fixed;inset:0;background:rgba(73,55,42,.28);display:flex;justify-content:flex-end;z-index:9}
+.pn{width:440px;max-width:100%;background:var(--sf);height:100%;overflow:auto;padding:22px}
+.pn h2{margin:0 0 4px}.pn h4{margin:20px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--t2)}
+.pn ul{margin:0;padding:0;list-style:none}.pn li{padding:6px 0;border-bottom:1px solid var(--ln)}.pn li small{color:var(--t2);margin-right:8px}
+.stp{display:flex;margin:10px 0}.stp div{flex:1;text-align:center;font-size:10px;color:var(--t2);position:relative;padding-top:18px}
+.stp div:before{content:"";position:absolute;top:5px;left:0;right:0;height:2px;background:var(--s2)}
+.stp div:after{content:"";position:absolute;top:0;left:50%;margin-left:-6px;width:12px;height:12px;border-radius:50%;background:var(--s2)}
+.stp .d:before,.stp .d:after{background:var(--ok)}.stp .c{color:var(--tx);font-weight:600}.stp .c:after{background:var(--ac)}.stp .c:before{background:var(--ok)}
+.grp{margin-bottom:18px}.grp h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--t2);margin:0 0 8px}
+.act{display:flex;gap:12px;align-items:center;padding:11px 14px;border-top:1px solid var(--ln)}.act:first-child{border:0}.act.x{opacity:.5;text-decoration:line-through}
+.act input{accent-color:var(--ac);width:16px;height:16px}.act>div{flex:1}.act small{color:var(--t2);display:block}
+.int{padding:14px 16px;display:flex;justify-content:space-between;border-top:1px solid var(--ln)}.int:first-of-type{border:0}
+@media(max-width:1100px){#app{grid-template-columns:1fr}aside.nav{display:none}.cards{grid-template-columns:1fr 1fr}.grid2,.chat{grid-template-columns:1fr}.chat{height:auto}main{padding:16px}}
+</style></head><body>
+<div id="app"><aside class="nav" id="nav"></aside><main><div class="top" id="top"></div><div id="view"></div></main></div><div id="ov"></div>
+<script>
+const IC={ov:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',ch:'<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/>',en:'<path d="M4 4h16v16H4zM4 9h16M9 9v11"/>',jb:'<path d="M3 17l9 4 9-4M3 12l9 4 9-4M12 3l9 4-9 4-9-4z"/>',ac:'<path d="M9 11l3 3 8-8M20 12v7H4V5h10"/>',st:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',se:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',be:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24">${IC[n]}</svg>`;
+const EMP={1:'Rashid Al-Farsi',2:'Meera Nair',3:'Imran Qureshi',4:'Layla Haddad'};
+const CUS={1:['Gulf Fresh Foods','+971 50 412 8890'],2:['Al Noor Pharma','+971 55 301 7742'],3:['Desert Bloom Cosmetics','+971 52 918 3306'],4:['Pearl Beverages','+971 56 774 2015'],5:['Sunrise Bakeries','+971 50 663 1198'],6:['Falcon Logistics','+971 54 220 9871'],7:['Oasis Dairy','+971 58 340 5527'],8:['Marina Spices','+971 50 887 1264']};
+const ENQ=[
+['ENQ-2611','1','Self-adhesive roll labels',50000,'2026-11-30',2,'New','Wet-strength BOPP, 80x120mm, 4 colour, matt lamination','Customer asked for sample swatch; waiting on artwork file.'],
+['ENQ-2610','2','Pharma carton labels',20000,'2026-11-29',3,'Information Required','Paper 80gsm, 60x90mm, 2 colour + varnish','Batch/expiry coding format not confirmed.'],
+['ENQ-2609','3','Shrink sleeve labels',30000,'2026-11-28',1,'Pricing Pending','PETG sleeve, 55mm flat width, 6 colour','Costing awaiting film supplier quote.'],
+['ENQ-2608','4','Bottle labels (gloss)',100000,'2026-11-27',2,'Quotation Sent','Gloss paper, 70x100mm, 5 colour, spot UV','Quotation QT-0418 sent; customer reviewing.'],
+['ENQ-2607','5','Flexible packaging film',15000,'2026-11-26',4,'Converted','Laminate 20 micron, 3 colour','Approved; converted to order ORD-3042.'],
+['ENQ-2606','6','Shipping labels',200000,'2026-11-25',3,'Quotation Sent','Thermal transfer, 100x150mm, 1 colour','Customer comparing two vendors.'],
+['ENQ-2605','7','Tamper-evident seals',40000,'2026-11-24',1,'Pricing Pending','Destructible vinyl, 25x60mm','Waiting on die tooling cost.'],
+['ENQ-2604','8','Jar labels (kraft)',25000,'2026-11-22',2,'Converted','Kraft paper, 90mm round, 2 colour','Converted to order ORD-3041.'],
+['ENQ-2603','2','Leaflet inserts',60000,'2026-11-20',3,'Closed','Folded leaflet, 40gsm','Customer postponed project.'],
+['ENQ-2602','4','Case labels',12000,'2026-11-19',4,'Information Required','Paper 100x150mm','Missing product code list.']
+].map(a=>({id:a[0],c:a[1],type:a[2],qty:a[3],date:a[4],emp:a[5],st:a[6],spec:a[7],sum:a[8]}));
+const STG=['Order Confirmed','Artwork / Design','Pre-Press','Printing','Finishing','Quality Check','Ready for Dispatch','Completed'];
+const ORD=[
+['ORD-3042','5','Flexible packaging film',15000,'2026-11-27','2026-12-10',3,'In Progress'],
+['ORD-3041','8','Jar labels (kraft)',25000,'2026-11-24','2026-12-05',4,'In Progress'],
+['ORD-3038','1','Self-adhesive roll labels',80000,'2026-11-15','2026-11-29',3,'Delayed'],
+['ORD-3036','4','Bottle labels (matt)',120000,'2026-11-12','2026-12-03',5,'In Progress'],
+['ORD-3033','2','Pharma carton labels',30000,'2026-11-08','2026-11-28',1,'On Hold'],
+['ORD-3030','6','Shipping labels',150000,'2026-11-05','2026-11-20',7,'Completed'],
+['ORD-3029','7','Tamper-evident seals',35000,'2026-11-03','2026-11-18',6,'In Progress'],
+['ORD-3027','3','Shrink sleeve labels',40000,'2026-11-01','2026-11-26',2,'Delayed']
+].map(a=>({id:a[0],c:a[1],prod:a[2],qty:a[3],date:a[4],due:a[5],stage:a[6],st:a[7]}));
+const ACT=[
+[1,'Quotations pending approval','Approve quotation QT-0418 (Pearl Beverages)','4','ENQ-2608',2,'2026-12-02','High'],
+[2,'Quotations pending approval','Approve revised price for tamper-evident seals','7','ENQ-2605',1,'2026-12-03','Medium'],
+[3,'Customer information missing','Request batch/expiry format from Al Noor Pharma','2','ENQ-2610',3,'2026-12-01','High'],
+[4,'Customer information missing','Collect product code list for case labels','4','ENQ-2602',4,'2026-12-04','Low'],
+[5,'Customer follow-up required','Follow up on Falcon Logistics quotation','6','ENQ-2606',3,'2026-12-02','Medium'],
+[6,'Orders delayed','Re-plan delivery for ORD-3038 (2 days late)','1','ORD-3038',1,'2026-12-01','High'],
+[7,'Orders delayed','Confirm new date for ORD-3027 with customer','3','ORD-3027',2,'2026-12-01','High'],
+[8,'Production updates pending','Update stage for ORD-3029 after QC','7','ORD-3029',4,'2026-12-02','Low']
+].map(a=>({id:a[0],cat:a[1],d:a[2],c:a[3],ref:a[4],emp:a[5],due:a[6],pr:a[7],done:false}));
+const ACTV=[['Today 09:12','ENQ-2611 received from Gulf Fresh Foods via WhatsApp'],['Yesterday','ORD-3038 flagged as delayed at Printing'],['Yesterday','Quotation QT-0418 sent to Pearl Beverages'],['28 Nov','ENQ-2607 converted to order ORD-3042'],['27 Nov','ORD-3030 completed and dispatched']];
+const CONV=[
+{id:1,c:'1',st:'Waiting for employee',un:2,enq:'ENQ-2611',m:[['i','Hi, we need new roll labels for our 500ml juice range.','09:02'],['o','Hello! Happy to help. Quantity and size?','09:03'],['i','50,000 pcs, 80x120mm, matt finish please.','09:10'],['i','Can you share a sample swatch?','09:12']],bot:1},
+{id:2,c:'2',st:'AI handled',un:0,enq:'ENQ-2610',m:[['i','Do you print batch codes on carton labels?','Yesterday'],['o','Yes, variable data is possible. Please share the format.','Yesterday']],bot:1},
+{id:3,c:'4',st:'Human handled',un:1,enq:'ENQ-2608',m:[['o','Quotation QT-0418 has been emailed to you.','Yesterday'],['i','Thanks, can the price hold for 30 days?','Yesterday']],bot:0},
+{id:4,c:'6',st:'Waiting for employee',un:1,enq:'ENQ-2606',m:[['i','Any update on shipping label pricing?','Mon']],bot:0},
+{id:5,c:'8',st:'Resolved',un:0,enq:'ENQ-2604',m:[['i','Approved, please proceed.','24 Nov'],['o','Order ORD-3041 confirmed. Thank you!','24 Nov']],bot:0}];
+const S={page:'ov',q:'',fs:'',fp:'',sort:['date',-1],chat:1,panel:null};
+const PG={ov:['Overview','Customer enquiries, production and actions at a glance.'],ch:['WhatsApp Chats','Customer conversations and assignments. Interface ready for WhatsApp Business API.'],en:['Current Enquiries','Track every customer enquiry from first contact to conversion.'],jb:['Job Tracking','Order progress through production stages.'],ac:['Pending Actions','Items that need an employee decision or follow-up.'],st:['Settings','Integration points for the live system.']};
+const $=s=>document.querySelector(s),cn=id=>CUS[id][0];
+const fd=d=>new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
+const pc=s=>({'Converted':'ok','Completed':'ok','Resolved':'ok','Delayed':'er','High':'er','On Hold':'wn','Pricing Pending':'wn','Information Required':'wn','Medium':'wn','Waiting for employee':'wn','New':'ac','In Progress':'ac','Quotation Sent':'ac','AI handled':'ac'}[s]||'');
+const pill=s=>`<span class="pill p-${pc(s)}">${s}</span>`;
+const open=()=>ACT.filter(a=>!a.done);
+const match=o=>!S.q||JSON.stringify(o).toLowerCase().includes(S.q.toLowerCase())||(o.c&&cn(o.c).toLowerCase().includes(S.q.toLowerCase()));
+function nav(){const it=[['ov','Overview'],['ch','WhatsApp Chats'],['en','Enquiries'],['jb','Job Tracking'],['ac','Pending Actions'],['st','Settings']];
+$('#nav').innerHTML=`<div class="logo"><i>LOGO</i>ASAS Label</div>`+it.map(([k,l])=>`<a class="${S.page==k?'on':''}" onclick="go('${k}')">${ic(k)}${l}${k=='ac'?`<span class="badge">${open().length}</span>`:''}</a>`).join('')+`<div class="me"><div class="av">NK</div><div>Nadia Karim<small>Operations Manager</small></div><button title="Logout" onclick="alert('Demo: authentication not connected')">⎋</button></div>`}
+function topbar(){const[t,d]=PG[S.page];$('#top').innerHTML=`<div><h1>${t}</h1><p>${d}</p></div><div class="sp"></div><label class="srch">${ic('se')}<input id="q" placeholder="Search…" value="${S.q}" oninput="S.q=this.value;view()"></label><div class="bell" title="Notifications">${ic('be')}<b>${open().length}</b></div><div class="av">NK</div>`}
+function go(p){S.page=p;S.sort=['date',-1];S.q='';S.fs='';S.fp='';S.panel=null;draw()}
+function draw(){nav();topbar();view();pnl()}
+function view(){const f={ov,ch,en,jb,ac,st}[S.page];$('#view').innerHTML=f();if(S.page=='ch'){const m=$('.msgs');if(m)m.scrollTop=1e5}}
+function ov(){const act=ACT.filter(a=>!a.done);const del=ORD.filter(o=>o.st=='Delayed'||o.st=='On Hold').length;
+const c=[['Active Enquiries',ENQ.filter(e=>!['Converted','Closed'].includes(e.st)).length],['Orders in Production',ORD.filter(o=>o.st=='In Progress').length],['Pending Quotations',ENQ.filter(e=>e.st=='Quotation Sent'||e.st=='Pricing Pending').length],['Orders Requiring Attention',del,'w']];
+return `<div class="cards">${c.map(x=>`<div class="card stat ${x[2]||''}"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>
+<div class="grid2"><div class="card"><h3>Recent Customer Enquiries<a onclick="go('en')">View all</a></h3><div class="tw"><table><tr><th>Customer<th>Ref<th>Product<th>Received<th>Assigned<th>Status</tr>${ENQ.slice(0,6).map(e=>`<tr class="r" onclick="S.panel=['e','${e.id}'];pnl()"><td><b>${cn(e.c)}</b><td class="mut">${e.id}<td>${e.type}<td class="mut">${fd(e.date)}<td>${EMP[e.emp].split(' ')[0]}<td>${pill(e.st)}</tr>`).join('')}</table></div></div>
+<div class="card"><h3>Pending Actions<a onclick="go('ac')">View all</a></h3><div class="pa">${act.slice(0,5).map(a=>`<div><span class="dot" style="background:var(--${a.pr=='High'?'er':a.pr=='Medium'?'wn':'t2'})"></span><span>${a.d}<small>${a.cat} · due ${fd(a.due)}</small></span></div>`).join('')}</div></div></div>
+<div class="card"><h3>Recent Activity</h3><div class="tl">${ACTV.map(a=>`<div><time>${a[0]}</time>${a[1]}</div>`).join('')}</div></div>`}
+function ch(){const cv=CONV.find(x=>x.id==S.chat),cu=CUS[cv.c],e=ENQ.find(x=>x.id==cv.enq);
+const list=CONV.filter(match);
+return `<div class="card chat"><div class="cl">${list.map(x=>{const l=x.m[x.m.length-1];return `<div class="ci ${x.id==S.chat?'on':''}" onclick="S.chat=${x.id};view()"><div class="t"><div>${cn(x.c)}${x.un?`<span class="un" style="color:#fff">${x.un}</span>`:''}</div><span>${l[2]}</span></div><p>${cu&&CUS[x.c][1]} · ${l[1]}</p>${pill(x.st)}</div>`}).join('')}</div>
+<div><div class="note">Demo mode: WhatsApp Business API not connected. Messages are not sent to customers.</div><div class="ch"><b>${cn(cv.c)}</b><small>${cu[1]}</small></div><div class="msgs">${cv.m.map(m=>`<div class="m ${m[0]=='o'?'o':''}">${m[1]}<time>${m[2]}</time></div>`).join('')}</div><form class="ci2" onsubmit="send(event)"><input id="mi" placeholder="Type a message (demo only)"><button class="btn">Send</button></form></div>
+<div class="side"><b>Customer</b><dl><dt>Name<dd>${cn(cv.c)}<dt>Phone<dd>${cu[1]}<dt>Handling<dd>${pill(cv.st)}<dt>Enquiry<dd>${e.id}<dt>Requirements<dd>${e.spec}<dt>Assigned<dd>${EMP[e.emp]}<dt>Enquiry status<dd>${pill(e.st)}</dl><button class="btn g" style="margin-top:14px" onclick="S.panel=['e','${e.id}'];pnl()">Open enquiry</button></div></div>`}
+function send(ev){ev.preventDefault();const i=$('#mi');if(!i.value.trim())return;const cv=CONV.find(x=>x.id==S.chat);cv.m.push(['o',i.value,new Date().toTimeString().slice(0,5)]);if(cv.st!='Human handled')cv.st='Human handled';view()}
+function sortBy(k){S.sort=S.sort[0]==k?[k,-S.sort[1]]:[k,1];view()}
+function th(k,l){return `<th class="s" onclick="sortBy('${k}')">${l}${S.sort[0]==k?(S.sort[1]>0?' ▲':' ▼'):''}`}
+function srt(a){const[k,d]=S.sort;return a.slice().sort((x,y)=>{const u=k=='c'?cn(x.c):x[k],v=k=='c'?cn(y.c):y[k];return (u>v?1:u<v?-1:0)*d})}
+function en(){const sts=['New','Information Required','Pricing Pending','Quotation Sent','Converted','Closed'];
+const r=srt(ENQ.filter(e=>match(e)&&(!S.fs||e.st==S.fs)));
+return `<div class="bar"><select onchange="S.fs=this.value;view()"><option value="">All statuses${sts.map(s=>`<option ${S.fs==s?'selected':''}>${s}`).join('')}</select><span class="mut" style="align-self:center">${r.length} enquiries</span></div><div class="card tw"><table><tr>${th('id','Enquiry ID')}${th('c','Customer')}${th('type','Product type')}${th('qty','Quantity')}${th('date','Received')}${th('emp','Assigned')}${th('st','Status')}</tr>${r.map(e=>`<tr class="r" onclick="S.panel=['e','${e.id}'];pnl()"><td><b>${e.id}</b><td>${cn(e.c)}<td>${e.type}<td class="mono">${e.qty.toLocaleString()}<td class="mut">${fd(e.date)}<td>${EMP[e.emp]}<td>${pill(e.st)}</tr>`).join('')||'<tr><td colspan=7 class="mut">No enquiries match.</tr>'}</table></div>`}
+function jb(){const sts=['In Progress','On Hold','Delayed','Completed'];if(S.sort[0]=='date'&&S.sort[1]==-1)S.sort=['due',1];
+const r=srt(ORD.filter(o=>match(o)&&(!S.fs||o.st==S.fs)));
+return `<div class="bar"><select onchange="S.fs=this.value;view()"><option value="">All statuses${sts.map(s=>`<option ${S.fs==s?'selected':''}>${s}`).join('')}</select></div><div class="card tw"><table><tr>${th('id','Job ref')}${th('c','Customer')}${th('prod','Product')}${th('qty','Qty')}${th('date','Ordered')}${th('due','Expected')}${th('stage','Stage')}${th('st','Status')}</tr>${r.map(o=>`<tr class="r" onclick="S.panel=['o','${o.id}'];pnl()"><td><b>${o.id}</b><td>${cn(o.c)}<td>${o.prod}<td class="mono">${o.qty.toLocaleString()}<td class="mut">${fd(o.date)}<td>${fd(o.due)}<td>${STG[o.stage]}<td>${pill(o.st)}</tr>`).join('')}</table></div>`}
+function ac(){const cats=[...new Set(ACT.map(a=>a.cat))];
+return `<div class="bar"><select onchange="S.fp=this.value;view()"><option value="">All priorities${['High','Medium','Low'].map(s=>`<option ${S.fp==s?'selected':''}>${s}`).join('')}</select><span class="mut" style="align-self:center">${open().length} open</span></div>`+cats.map(c=>{const r=ACT.filter(a=>a.cat==c&&match(a)&&(!S.fp||a.pr==S.fp));return r.length?`<div class="grp"><h3>${c}</h3><div class="card">${r.map(a=>`<div class="act ${a.done?'x':''}"><input type="checkbox" ${a.done?'checked':''} onchange="tog(${a.id})"><div>${a.d}<small>${cn(a.c)} · ${a.ref} · ${EMP[a.emp]} · due ${fd(a.due)}</small></div>${pill(a.pr)}${pill(a.done?'Completed':'Open')}</div>`).join('')}</div></div>`:''}).join('')}
+function tog(i){const a=ACT.find(x=>x.id==i);a.done=!a.done;draw()}
+function st(){const I=[['WhatsApp Business API','Webhook /api/whatsapp/inbound · send endpoint /api/whatsapp/send'],['Odoo','Customers, quotations, orders (read-only, field access TBC)'],['Employee notifications','Email / WhatsApp alerts on new enquiry and delays'],['Supabase','Schema in supabase/schema.sql; UI currently uses in-memory sample data']];
+return `<div class="card"><h3>Integration points</h3>${I.map(x=>`<div class="int"><div><b>${x[0]}</b><div class="mut">${x[1]}</div></div><span class="pill">Not connected</span></div>`).join('')}</div>`}
+function pnl(){const p=S.panel;if(!p){$('#ov').innerHTML='';return}let h;
+if(p[0]=='e'){const e=ENQ.find(x=>x.id==p[1]),cu=CUS[e.c];h=`<h2>${e.id}</h2>${pill(e.st)}<h4>Customer</h4>${cu[0]}<br><span class="mut">${cu[1]}</span><h4>Specification</h4>${e.type}<br>${e.spec}<br>Quantity: ${e.qty.toLocaleString()}<h4>Conversation summary</h4>${e.sum}<h4>Assigned</h4>${EMP[e.emp]}<h4>Update status</h4><select onchange="ENQ.find(x=>x.id=='${e.id}').st=this.value;draw();">${['New','Information Required','Pricing Pending','Quotation Sent','Converted','Closed'].map(s=>`<option ${s==e.st?'selected':''}>${s}`).join('')}</select><h4>Activity history</h4><ul><li><small>${fd(e.date)}</small>Enquiry received<li><small>${fd(e.date)}</small>Assigned to ${EMP[e.emp]}<li><small>Latest</small>Status: ${e.st}</ul>`}
+else{const o=ORD.find(x=>x.id==p[1]);h=`<h2>${o.id}</h2>${pill(o.st)}<h4>Customer</h4>${cn(o.c)}<h4>Product</h4>${o.prod} · ${o.qty.toLocaleString()} pcs<h4>Dates</h4>Ordered ${fd(o.date)} · Expected ${fd(o.due)}<h4>Production stage</h4><div class="stp">${STG.map((s,i)=>`<div class="${i<o.stage?'d':i==o.stage?'c':''}">${s}</div>`).join('')}</div><h4>Update</h4><select onchange="ORD.find(x=>x.id=='${o.id}').stage=+this.value;draw()">${STG.map((s,i)=>`<option value="${i}" ${i==o.stage?'selected':''}>${s}`).join('')}</select> <select onchange="ORD.find(x=>x.id=='${o.id}').st=this.value;draw()">${['In Progress','On Hold','Delayed','Completed'].map(s=>`<option ${s==o.st?'selected':''}>${s}`).join('')}</select>`}
+$('#ov').innerHTML=`<div class="ov" onclick="if(event.target==this){S.panel=null;pnl()}"><div class="pn"><button class="btn g" style="float:right" onclick="S.panel=null;pnl()">Close</button>${h}</div></div>`}
+draw();
+</script></body></html>
